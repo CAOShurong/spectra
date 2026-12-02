@@ -254,6 +254,8 @@ public:
             m_fac_f.noalias() = w - Vs * h;
             m_beta = m_op.norm(m_fac_f);
 
+            // h contains coordinates in the B-orthonormal basis Vs.
+            // The B-norm of Vs * h is therefore the Euclidean norm of h.
             const RealScalar h_norm = h.norm();
             if (m_beta > RealScalar(0.717) * h_norm)
                 continue;
